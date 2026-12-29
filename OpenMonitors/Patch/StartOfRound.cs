@@ -30,6 +30,22 @@ public class StartOfRound
         LootMonitor.Instance.UpdateMonitor();
         PlayersLifeSupportMonitor.Instance.UpdateMonitor();
     }
+    
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(global::StartOfRound.LoadShipGrabbableItems))]
+    private static void RefreshLootForClientOnLoadIn()
+    {
+        ModLogger.LogDebug("StartOfRound.RefreshLootForClientOnLoadIn");
+        CreditsMonitor.Instance.UpdateMonitor();
+    }
+    
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(global::StartOfRound.BuyShipUnlockableClientRpc))]
+    private static void RefreshLootForClientOnItemBought()
+    {
+        ModLogger.LogDebug("StartOfRound.RefreshLootForClientOnItemBought");
+        CreditsMonitor.Instance.UpdateMonitor();
+    }
 
     [HarmonyPostfix]
     [HarmonyPatch(nameof(global::StartOfRound.SyncShipUnlockablesClientRpc))]
@@ -76,28 +92,6 @@ public class StartOfRound
     }
 
     [HarmonyPostfix]
-    [HarmonyPatch(nameof(global::StartOfRound.OnPlayerConnectedClientRpc))]
-    private static void UpdateMonitorsWhenPlayerConnectsClientRpc(
-        ulong clientId,
-        int connectedPlayers,
-        ulong[] connectedPlayerIdsOrdered,
-        int assignedPlayerObjectId,
-        int serverMoneyAmount,
-        int levelID,
-        int profitQuota,
-        int timeUntilDeadline,
-        int quotaFulfilled,
-        int randomSeed
-    )
-    {
-        ModLogger.LogDebug("StartOfRound.UpdateMonitorsWhenPlayerConnectsClientRpc");
-        CreditsMonitor.Instance.UpdateMonitor();
-        LifeSupportMonitor.Instance.UpdateMonitor();
-        LootMonitor.Instance.UpdateMonitor();
-        PlayersLifeSupportMonitor.Instance.UpdateMonitor();
-    }
-
-    [HarmonyPostfix]
     [HarmonyPatch(nameof(global::StartOfRound.OnPlayerDC))]
     private static void UpdateMonitorsWhenPlayerDisconnects(int playerObjectNumber, ulong clientId)
     {
@@ -129,7 +123,7 @@ public class StartOfRound
 
     private static string FormatWeather(LevelWeatherType currentWeather)
     {
-        ModLogger.LogDebug($"Weather: {currentWeather}");
+        ModLogger.LogDebug($"Current weather: {currentWeather}");
 
         // Verifies the config is a valid hex color code, or defaults to `LimeGreen`
         var weatherColor = currentWeather switch

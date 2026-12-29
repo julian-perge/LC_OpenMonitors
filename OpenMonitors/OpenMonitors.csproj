@@ -12,12 +12,14 @@
         <Nullable>enable</Nullable>
         <PackageId>OpenMonitors</PackageId>
         <RootNamespace>OpenMonitors</RootNamespace>
+        <Authors>JulianMods</Authors>
+        <PackageProjectUrl>https://github.com/julian-perge/LC_OpenMonitors/tree/main/OpenMonitors</PackageProjectUrl>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all"/>
-        <PackageReference Include="BepInEx.Core" Version="5.*"/>
-        <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*"/>
+        <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+        <PackageReference Include="BepInEx.PluginInfoProps" Version="2.1.0" />
         <PackageReference Include="LethalCompany.GameLibs.Steam" Version="50.0.1-ngd.0" />
         <PackageReference Include="UnityEngine.Modules" Version="2022.3.9" IncludeAssets="compile"/>
     </ItemGroup>
@@ -26,11 +28,11 @@
         <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all"/>
     </ItemGroup>
 
-    <Target Name="CopyDLLs" AfterTargets="Build" Condition="$(Configuration) == 'Debug' or $(Configuration) == 'Release' ">
+    <Target Name="CopyDLLs" AfterTargets="Build" Condition="$(Configuration) == 'Debug' ">
         <Message Text="Executing CopyDLLs task" Importance="High"/>
 
         <Copy SourceFiles="$(TargetDir)$(ProjectName).dll"
-              DestinationFolder="C:\Users\Jules\AppData\Roaming\r2modmanPlus-local\LethalCompany\profiles\Solo\BepInEx\plugins\$(PackageId)"
+              DestinationFolder="C:\Users\Jules\AppData\Roaming\r2modmanPlus-local\LethalCompany\profiles\Solo Mod Testing\BepInEx\plugins\$(PackageId)"
         />
 
         <Message Text="Copied build files" Importance="High"/>

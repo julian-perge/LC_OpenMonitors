@@ -1,3 +1,11 @@
+# 1.1.2
+
+- Updated `Start` logic in monitors to not immediately call `UpdateMonitor`.
+- Added option, `HideOutsideLoot`, for showing the loot total outside the ship.
+  - Default is `true`.
+  - Displayed under the `LOOT:` text. 
+- Removed patch for `StartOfRound.OnPlayerConnectedClientRpc`, as `StartOfRound.OnClientConnect` is already handling it. 
+
 # 1.1.1
 
 - Corrected logic for color parsing

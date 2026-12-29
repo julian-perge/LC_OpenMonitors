@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using static OpenMonitors.Plugin;
@@ -15,33 +17,53 @@ public class LootMonitor : MonoBehaviour
 
     public void Start()
     {
-        ModLogger.LogDebug($"{name} -> Start()");
         if (!Instance) Instance = this;
+        ModLogger.LogDebug($"{name} -> Start()");
         textMesh = GetComponent<TextMeshProUGUI>();
         textMesh.text = "LOOT:\n$NaN";
         _ship = GameObject.Find("/Environment/HangarShip");
-        ModLogger.LogDebug($"{name} -> Start() -> UpdateMonitor()");
         UpdateMonitor();
     }
 
     public void UpdateMonitor()
     {
         ModLogger.LogDebug($"{name} -> UpdateMonitor()");
-        textMesh.text = Config.HideLoot.Value ? string.Empty : $"LOOT:\n${Calculate()}";
+        textMesh.text = Config.HideLoot.Value ? string.Empty : UpdateLootText();
     }
 
-    private float Calculate()
+    private string UpdateLootText()
     {
-        ModLogger.LogDebug($"{name} -> Calculate()");
-        return (
-            from grabbable in _ship.GetComponentsInChildren<GrabbableObject>()
-            where CheckIfItemIsScrapAndOnShipFloor(grabbable)
-            select grabbable
-        ).Sum(x => x.scrapValue);
-
-        bool CheckIfItemIsScrapAndOnShipFloor(GrabbableObject item)
+        ModLogger.LogDebug($"{name} -> CalculateInShip()");
+        var lootBuilder = new StringBuilder("LOOT:").AppendLine();
+        var scrapItems = _ship
+            .GetComponentsInChildren<GrabbableObject>()
+            .Where(x => x.itemProperties.isScrap);
+        
+        int valueInShip = GetScrapValueInShip(scrapItems);
+        ModLogger.LogDebug($"--> Scrap in ship: {valueInShip}");
+        
+        lootBuilder.AppendLine(valueInShip.ToString());
+        if (!Config.HideOutsideLoot.Value)
         {
-            return item.itemProperties.isScrap && item is { isPocketed: false, isHeld: false };
+            int valueOutsideShip = GetScrapValueOutsideShip(FindObjectsOfType<GrabbableObject>().Where(x => x.itemProperties.isScrap));
+            ModLogger.LogDebug($"--> Scrap outside ship: {valueOutsideShip}");
+            lootBuilder.AppendLine("OUTSIDE:").Append(valueOutsideShip.ToString());
         }
+
+        return lootBuilder.ToString();
+    }
+
+    private static int GetScrapValueInShip(IEnumerable<GrabbableObject> scrap)
+    {
+        return scrap
+            .Where(x => x is {isInShipRoom: true, isPocketed: false, isHeld: false, isInFactory: false })
+            .Sum(x => x.scrapValue);
+    }
+
+    private static int GetScrapValueOutsideShip(IEnumerable<GrabbableObject> scrap)
+    {
+        return scrap
+            .Where(x => !x.isInShipRoom)
+            .Sum(x => x.scrapValue);
     }
 }

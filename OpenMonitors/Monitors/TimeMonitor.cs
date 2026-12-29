@@ -13,11 +13,10 @@ public class TimeMonitor : MonoBehaviour
 
     public void Start()
     {
-        ModLogger.LogDebug($"{name} -> Start()");
         if (!Instance) Instance = this;
+        ModLogger.LogDebug($"{name} -> Start()");
         textMesh = GetComponent<TextMeshProUGUI>();
         textMesh.text = Config.HideTime.Value ? string.Empty : "TIME:\n7:30\nAM";
-        ModLogger.LogDebug($"{name} -> Start() end");
     }
 
     public void UpdateMonitor()

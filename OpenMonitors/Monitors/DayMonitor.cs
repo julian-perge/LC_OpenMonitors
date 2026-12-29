@@ -12,19 +12,13 @@ public class DayMonitor : MonoBehaviour
 
     public void Start()
     {
-        ModLogger.LogDebug($"{name} -> Start()");
         if (!Instance) Instance = this;
+        ModLogger.LogDebug($"{name} -> Start()");
         textMesh = GetComponent<TextMeshProUGUI>();
         textMesh.text = Config.HideDay.Value ? string.Empty : "DAY:\n?";
-        if (StartOfRound.Instance.IsHost)
-        {
-            ModLogger.LogDebug($"{name} -> Start() -> IsHost");
-            UpdateMonitor();
-        }
-        else
-        {
-            ModLogger.LogDebug($"{name} -> Start() -> NOT IsHost");
-        }
+        ModLogger.LogDebug(
+            StartOfRound.Instance.IsHost ? $"{name} -> Start() -> IsHost" : $"{name} -> Start() -> NOT IsHost"
+        );
     }
 
     public void UpdateMonitor()

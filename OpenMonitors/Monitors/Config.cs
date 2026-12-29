@@ -22,6 +22,8 @@ public static class Config
     public static ConfigEntry<bool> HidePlayersLifeSupport { get; private set; } = null!;
 
     public static ConfigEntry<bool> HideLoot { get; private set; } = null!;
+    
+    public static ConfigEntry<bool> HideOutsideLoot { get; private set; } = null!;
 
     public static ConfigEntry<int> LootMonitorSlot { get; private set; } = null!;
 
@@ -101,6 +103,13 @@ public static class Config
             "HideLoot",
             false,
             "Disables the Loot Monitor"
+        );
+        
+        HideOutsideLoot = ModConfig.Bind(
+            MonitorSection,
+            "HideOutsideLoot",
+            true,
+            "Disables showing the loot total outside the ship."
         );
 
         LootMonitorSlot = ModConfig.Bind(

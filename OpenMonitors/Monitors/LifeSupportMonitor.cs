@@ -12,11 +12,9 @@ public class LifeSupportMonitor : MonoBehaviour
 
     public void Start()
     {
-        ModLogger.LogDebug($"{name} -> Start()");
         if (!Instance) Instance = this;
+        ModLogger.LogDebug($"{name} -> Start()");
         _textMesh = GetComponent<TextMeshProUGUI>();
-        ModLogger.LogDebug($"{name} -> Start() -> UpdateMonitor()");
-        UpdateMonitor();
     }
 
     public void UpdateMonitor()

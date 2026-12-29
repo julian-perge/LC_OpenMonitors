@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System.Collections;
+using TMPro;
 using UnityEngine;
 using static OpenMonitors.Plugin;
 
@@ -14,11 +15,10 @@ public class CreditsMonitor : MonoBehaviour
 
     public void Start()
     {
-        ModLogger.LogDebug($"{name} -> Start()");
         if (!Instance) Instance = this;
+        ModLogger.LogDebug($"{name} -> Start()");
         _textMesh = GetComponent<TextMeshProUGUI>();
         _terminal = FindObjectOfType<Terminal>();
-        ModLogger.LogDebug($"{name} -> Start() -> UpdateMonitor()");
         UpdateMonitor();
     }
 
@@ -26,5 +26,11 @@ public class CreditsMonitor : MonoBehaviour
     {
         ModLogger.LogDebug($"{name} -> UpdateMonitor()");
         _textMesh.text = Config.HideCredits.Value ? string.Empty : $"CREDITS:\n${_terminal.groupCredits}";
+    }
+
+    private IEnumerator yieldUpdate()
+    {
+        yield return Setup.WaitUntilMonitorsAreLoaded();
+        UpdateMonitor();
     }
 }

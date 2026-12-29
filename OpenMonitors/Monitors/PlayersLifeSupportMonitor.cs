@@ -17,13 +17,12 @@ public class PlayersLifeSupportMonitor : MonoBehaviour
 
     public void Start()
     {
-        ModLogger.LogDebug($"{name} -> Start()");
         if (!Instance) Instance = this;
+        ModLogger.LogDebug($"{name} -> Start()");
         textMesh = GetComponent<TextMeshProUGUI>();
         textMesh.fontSize = 42;
         textMesh.enableWordWrapping = false;
         textMesh.text = Config.HidePlayersLifeSupport.Value ? string.Empty : "LIFE SUPPORT:\n?";
-        ModLogger.LogDebug($"{name} -> Start() end");
     }
 
     public void UpdateMonitor()

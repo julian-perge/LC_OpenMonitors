@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,6 +12,13 @@ internal static class Setup
 {
     private const string MonitorContainerPath
         = "Environment/HangarShip/ShipModels2b/MonitorWall/Cube/Canvas (1)/MainContainer";
+
+    public static bool HasLoadedMonitors = false;
+
+    public static IEnumerator WaitUntilMonitorsAreLoaded()
+    {
+        return new WaitUntil(() => HasLoadedMonitors);
+    }
 
     // Position: (10.55, 3.7, -14.5)
     // Local Position: (-10, 0, 0)
@@ -117,6 +125,8 @@ internal static class Setup
         // local rotation = (9.5577, 24.9, 5.4)
         
         PlayersLifeSupportMonitor.Instance = CreateMonitor<PlayersLifeSupportMonitor>(9);
+
+        HasLoadedMonitors = true;
     }
 
     private static T CreateMonitor<T>(int targetSlot) where T : MonoBehaviour
